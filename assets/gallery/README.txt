@@ -1,3 +1,3 @@
-This folder is maintained automatically by the Gallery Sync GitHub Action.
-Do not manually edit gallery-data.json after synchronization is enabled.
-Each OneDrive subfolder becomes a gallery album.
+Photos in this folder (and subfolders) appear in the website gallery.
+Add .jpg/.png/.webp files, ideally under about 1800 px on the long side.
+assets/gallery/gallery-data.json is regenerated automatically on every deploy by scripts/build-gallery.py.

@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Home | Parma 575 GMRS Radio Group</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#07111f">
+<link rel="canonical" href="https://parma575.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Parma 575 GMRS Radio Group">
+<meta property="og:title" content="Home | Parma 575 GMRS Radio Group"><meta property="og:description" content="Parma 575 GMRS Radio Group serving Northern Ohio.">
+<meta property="og:url" content="https://parma575.com/"><meta property="og:image" content="https://parma575.com/assets/images/og-image.jpg">
+
 <meta name="description" content="Parma 575 GMRS Radio Group serving Northern Ohio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,21 +19,34 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<div id="site-header"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/images/site-logo.webp" alt="Parma 575 logo" class="site-logo" width="400" height="354">
+      <span>PARMA 575<small>GMRS RADIO GROUP</small></span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav-links" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="repeater.html">Repeater</a><a href="solar.html">Solar</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="downloads.html">Downloads</a><a href="join.html">Join</a><a href="contact.html">Contact</a></nav>
+    <div class="nav-actions"><a class="btn btn-green" href="https://www.gofundme.com/f/Parma-575-GMRS-repeater-covering-Northern-Ohio" target="_blank" rel="noopener">Donate</a></div>
+  </div>
+</header>
+<main id="main">
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-logo-panel">
-      <img class="hero-bigfoot-logo" src="assets/images/Bigfoot_Neon_Logo_01.jpg" alt="Parma 575 Bigfoot GMRS Repeater neon logo">
+      <h1 class="sr-only">Parma 575 GMRS Radio Group</h1>
+      <img class="hero-bigfoot-logo" src="assets/images/Bigfoot_Neon_Logo_01.webp" alt="Parma 575 Bigfoot GMRS Repeater neon logo">
       <p>Connecting friends, families, and emergency communicators through General Mobile Radio Service across Cuyahoga County, Ohio and surrounding counties.</p>
       <div class="hero-buttons">
-        <a class="btn btn-green" href="https://www.gofundme.com/f/Parma-575-GMRS-repeater-covering-Northern-Ohio" target="_blank" rel="noopener">❤️ Support Us On GoFundMe</a>
-        <a class="btn btn-blue" href="https://discord.gg/bF5Tqr7bXG" target="_blank" rel="noopener">💬 Join Our Discord</a>
+        <a class="btn btn-green" href="https://www.gofundme.com/f/Parma-575-GMRS-repeater-covering-Northern-Ohio" target="_blank" rel="noopener">Support Us On GoFundMe</a>
+        <a class="btn btn-blue" href="https://discord.gg/bF5Tqr7bXG" target="_blank" rel="noopener">Join Our Discord</a>
       </div>
     </div>
 
     <div class="status-stack dashboard-stack">
       <div class="widget repeater-status-widget dashboard-card repeater-card-top">
-        <h3>Repeater Status <span class="online">● Online</span></h3>
+        <h3>Repeater Details</h3>
         <div class="repeater-status-grid">
           <div><span>Downlink</span><b>462.575</b><small>MHz</small></div>
           <div><span>Uplink</span><b>467.575</b><small>MHz</small></div>
@@ -84,7 +105,7 @@
 <section class="section">
   <div class="container home-bottom-grid">
     <div class="card home-bottom-card"><h3>Latest News</h3>
-      <div class="news-item"><div class="badge-icon">📢</div><div><b>Repeater Maintenance - NONE </b><br><small>Repeater is operating at 100%.</small></div></div>
+      <div class="news-item"><div class="badge-icon">📢</div><div><b>No repeater maintenance scheduled</b><br><small>The repeater is operating normally.</small></div></div>
     </div>
 
     <div class="card home-bottom-card"><h3>Upcoming Events</h3>
@@ -94,11 +115,15 @@
     
   </div>
 </section>
-<div id="site-footer"></div>
-<script src="assets/js/components.js"></script>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <p><strong>Parma 575 GMRS Radio Group</strong></p>
+  <p>Serving Parma and Northern Ohio GMRS operators &middot; Repeater callsign WRZV602</p>
+  <p class="footer-links"><a href="index.html">Home</a> &middot; <a href="repeater.html">Repeater</a> &middot; <a href="solar.html">Solar</a> &middot; <a href="events.html">Events</a> &middot; <a href="contact.html">Contact</a></p>
+</div></footer>
 <script src="assets/js/events-data.js"></script>
 <script src="assets/js/events-render.js"></script>
-<script>renderParma575Events("home-event-list", "compact");</script>
+<script>renderParma 575Events("home-event-list", "compact");</script>
 <script src="assets/js/main.js"></script>
 
 </body>

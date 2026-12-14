@@ -4,8 +4,58 @@
     {
       "id": "parma-575-photos",
       "title": "Parma 575 Photos",
-      "cover": "assets/gallery/Repeater%20Projects/575Tower.png",
+      "cover": "assets/gallery/Aero%20Mobile%20Ant.jpg",
       "photos": [
+        {
+          "name": "Aero Mobile Ant",
+          "alt": "Aero Mobile Ant",
+          "src": "assets/gallery/Aero%20Mobile%20Ant.jpg"
+        },
+        {
+          "name": "Aero Mobile Panel",
+          "alt": "Aero Mobile Panel",
+          "src": "assets/gallery/Aero%20Mobile%20Panel.jpeg"
+        },
+        {
+          "name": "Aero Mobile Rick",
+          "alt": "Aero Mobile Rick",
+          "src": "assets/gallery/Aero%20Mobile%20Rick.jpeg"
+        },
+        {
+          "name": "Aero Mobile Tower",
+          "alt": "Aero Mobile Tower",
+          "src": "assets/gallery/Aero%20Mobile%20Tower.jpeg"
+        },
+        {
+          "name": "Aero Mobile View 01",
+          "alt": "Aero Mobile View 01",
+          "src": "assets/gallery/Aero%20Mobile%20View%2001.jpeg"
+        },
+        {
+          "name": "Aero Mobile View 02",
+          "alt": "Aero Mobile View 02",
+          "src": "assets/gallery/Aero%20Mobile%20View%2002.jpeg"
+        },
+        {
+          "name": "900 KW Backup Diesel Generator",
+          "alt": "Parma575 Photos - 900 KW Backup Diesel Generator",
+          "src": "assets/gallery/Parma575%20Photos/900%20KW%20Backup%20Diesel%20Generator.jpg"
+        },
+        {
+          "name": "Coverage Area",
+          "alt": "Parma575 Photos - Coverage Area",
+          "src": "assets/gallery/Parma575%20Photos/Coverage%20Area.jpg"
+        },
+        {
+          "name": "Rick at the news desk",
+          "alt": "Parma575 Photos - Rick at the news desk",
+          "src": "assets/gallery/Parma575%20Photos/Rick%20at%20the%20news%20desk.jpg"
+        },
+        {
+          "name": "PXL 20260802 155757068 1",
+          "alt": "PXL 20260802 155757068 1",
+          "src": "assets/gallery/PXL_20260802_155757068_1.jpg"
+        },
         {
           "name": "575Tower",
           "alt": "Repeater Projects - 575Tower",
@@ -20,6 +70,11 @@
           "name": "Prize winners",
           "alt": "Summer Picnic 2026 - Prize winners",
           "src": "assets/gallery/Summer%20Picnic%202026/Prize%20winners.png"
+        },
+        {
+          "name": "Rick Radio",
+          "alt": "Summer Picnic 2026 - Rick Radio",
+          "src": "assets/gallery/Summer%20Picnic%202026/Rick%20Radio.jpg"
         },
         {
           "name": "The Grill",

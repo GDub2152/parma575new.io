@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Repeater | Parma575 GMRS Radio Group</title>
-<meta name="description" content="Parma575 GMRS Radio Group">
+<title>Repeater | Parma 575 GMRS Radio Group</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#07111f">
+<link rel="canonical" href="https://parma575.com/repeater.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Parma 575 GMRS Radio Group">
+<meta property="og:title" content="Repeater | Parma 575 GMRS Radio Group"><meta property="og:description" content="Parma 575 GMRS Radio Group">
+<meta property="og:url" content="https://parma575.com/repeater.html"><meta property="og:image" content="https://parma575.com/assets/images/og-image.jpg">
+
+<meta name="description" content="Parma 575 GMRS Radio Group">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
@@ -12,11 +20,23 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
-<div id="site-header"></div>
-<section class="page-hero"><h1>Repeater Information</h1><p>Parma575 repeater details and operating information.</p></section>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/images/site-logo.webp" alt="Parma 575 logo" class="site-logo" width="400" height="354">
+      <span>PARMA 575<small>GMRS RADIO GROUP</small></span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="repeater.html" class="active" aria-current="page">Repeater</a><a href="solar.html">Solar</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="downloads.html">Downloads</a><a href="join.html">Join</a><a href="contact.html">Contact</a></nav>
+    <div class="nav-actions"><a class="btn btn-green" href="https://www.gofundme.com/f/Parma-575-GMRS-repeater-covering-Northern-Ohio" target="_blank" rel="noopener">Donate</a></div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><h1>Repeater Information</h1><p>Parma 575 repeater details and operating information.</p></section>
 <section class="section"><div class="container grid-2">
 <div class="card"><h3>System Details</h3><table class="spec-table">
-<tr><td>Downlink</td><td>462.575 MHz</td></tr><tr><td>Uplink</td><td>467.575 MHz</td></tr><tr><td>PL Tone</td><td>79.7 Hz</td></tr><tr><td>Status</td><td><span class="online">● Online</span></td></tr><tr><td>Coverage</td><td>Cuyahoga County and surrounding counties</td></tr>
+<tr><td>Downlink</td><td>462.575 MHz</td></tr><tr><td>Uplink</td><td>467.575 MHz</td></tr><tr><td>PL Tone</td><td>79.7 Hz</td></tr><tr><td>Coverage</td><td>Cuyahoga County and surrounding counties</td></tr>
 </table></div>
 <div class="card"><h3>Operating Notes</h3><p>Use courteous operating practices, identify with your callsign, leave pauses between transmissions, and keep the repeater family-friendly.</p><p class="notice">Licensed GMRS users are welcome to participate.</p></div>
 </div></section>
@@ -57,7 +77,7 @@
               <tr><td>Output / Downlink</td><td>462.575 MHz</td></tr>
               <tr><td>Input / Uplink</td><td>467.575 MHz</td></tr>
               <tr><td>PL Tone</td><td>79.7 Hz</td></tr>
-              <tr><td>Status</td><td><span class="online">● Online</span></td></tr>
+              
             </table>
           </details>
 
@@ -121,7 +141,12 @@
     #coverage-map { min-height:560px; height:75vh; border-radius:12px; }
   }
 </style>
-<div id="site-footer"></div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <p><strong>Parma 575 GMRS Radio Group</strong></p>
+  <p>Serving Parma and Northern Ohio GMRS operators &middot; Repeater callsign WRZV602</p>
+  <p class="footer-links"><a href="index.html">Home</a> &middot; <a href="repeater.html">Repeater</a> &middot; <a href="solar.html">Solar</a> &middot; <a href="events.html">Events</a> &middot; <a href="contact.html">Contact</a></p>
+</div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
@@ -292,7 +317,6 @@
     });
   });
 </script>
-<script src="assets/js/components.js"></script>
 <script src="assets/js/main.js"></script>
 
 </body>

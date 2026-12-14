@@ -2,8 +2,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupMenu();
   setupClock();
   setupWeather();
-  setupGalleryLightbox();
-  setupCountdown();
 });
 
 function setupMenu() {
@@ -117,47 +115,4 @@ function setupWeather() {
 
   updateWeather();
   setInterval(updateWeather, 15 * 60 * 1000);
-}
-function setupGalleryLightbox() {
-  const lightbox = document.querySelector(".lightbox");
-  const lightboxImg = document.querySelector(".lightbox img");
-  document.querySelectorAll(".gallery img").forEach(img => {
-    img.addEventListener("click", () => {
-      if (!lightbox || !lightboxImg) return;
-      lightboxImg.src = img.src;
-      lightbox.style.display = "flex";
-    });
-  });
-  if (lightbox) lightbox.addEventListener("click", () => lightbox.style.display = "none");
-}
-
-function setupCountdown() {
-  const needed = ["days", "hours", "minutes", "seconds"];
-  if (!needed.every(id => document.getElementById(id))) return;
-
-  function getNextNetDate() {
-    const next = new Date();
-    const daysUntilThu = (4 - next.getDay() + 7) % 7;
-    next.setDate(next.getDate() + daysUntilThu);
-    next.setHours(20, 0, 0, 0);
-    if (next <= new Date()) next.setDate(next.getDate() + 7);
-    return next;
-  }
-
-  function updateCountdown() {
-    const diff = Math.max(0, getNextNetDate() - new Date());
-    const values = {
-      days: Math.floor(diff / 86400000),
-      hours: Math.floor((diff % 86400000) / 3600000),
-      minutes: Math.floor((diff % 3600000) / 60000),
-      seconds: Math.floor((diff % 60000) / 1000)
-    };
-    Object.entries(values).forEach(([id, value]) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = String(value).padStart(2, "0");
-    });
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
 }
