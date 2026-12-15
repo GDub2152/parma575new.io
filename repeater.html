@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +68,7 @@
       </div>
 
       <div class="map-layout">
-        <div id="coverage-map" aria-label="Interactive Parma 575 repeater coverage map"></div>
+        <div id="coverage-map" aria-label="Interactive Parma 575 repeater coverage map"><iframe title="Parma area fallback map" src="https://www.openstreetmap.org/export/embed.html?bbox=-82.45%2C40.85%2C-80.98%2C41.88&amp;layer=mapnik&amp;marker=41.3632%2C-81.7162" style="width:100%;height:100%;border:0"></iframe></div>
 
         <div class="map-side-panel">
           <details class="map-info-card" open>
@@ -102,7 +102,7 @@
         </div>
       </div>
 
-      <p class="map-note"><small>Coverage and nearby marker locations are approximate and can vary with radio power, antenna height, terrain, buildings, and local conditions. Use the directory buttons above for current listing details.</small></p>
+      <p id="map-status" hidden></p><p class="map-note"><small>Coverage and nearby marker locations are approximate and can vary with radio power, antenna height, terrain, buildings, and local conditions. Use the directory buttons above for current listing details.</small></p>
     </div>
   </div>
 </section>
@@ -127,6 +127,7 @@
   .legend-line { width:26px; height:0; border-top:3px solid #38bdf8; display:inline-block; }
   .legend-fill { width:24px; height:14px; border-radius:4px; background:rgba(56,189,248,.24); border:1px solid #38bdf8; display:inline-block; }
   .map-note { margin-bottom:0; }
+  #coverage-map .leaflet-tile { max-width:none !important; max-height:none !important; border-radius:0 !important; }
   .leaflet-popup-content { color:#0f172a; }
   .leaflet-control-custom { background:#fff; border:0; border-radius:4px; box-shadow:0 1px 5px rgba(0,0,0,.45); padding:7px 10px; cursor:pointer; font-weight:700; }
   @media (max-width: 900px) {
@@ -147,9 +148,11 @@
   <p>Serving Parma and Northern Ohio GMRS operators &middot; Repeater callsign WRZV602</p>
   <p class="footer-links"><a href="index.html">Home</a> &middot; <a href="repeater.html">Repeater</a> &middot; <a href="solar.html">Solar</a> &middot; <a href="events.html">Events</a> &middot; <a href="contact.html">Contact</a></p>
 </div></footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
+  function initMap575() {
+    if (!window.L) return;
+    document.getElementById('coverage-map').replaceChildren();
     var repeaterLocation = [41.3632, -81.7162]; // Parma / Bigfoot WJW Fox 8 tower area from RepeaterBook listing area
     var repeaterBookUrl = 'https://www.repeaterbook.com/gmrs/details.php?state_id=39&ID=1747';
     var myGmrsUrl = 'https://mygmrs.com/repeater/10634';
@@ -159,11 +162,18 @@
       zoomControl: true
     }).setView(repeaterLocation, 9);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    var tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
     }).addTo(map);
 
+    var tileErrors = 0;
+    tiles.on('tileerror', function () {
+      if (++tileErrors !== 2) return;
+      map.removeLayer(tiles);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+    });
+    setTimeout(function(){map.invalidateSize();}, 250);
     var parmaIcon = L.divIcon({
       className: 'parma-repeater-marker',
       html: '<div style="background:#22c55e;color:#052e16;border:3px solid #fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.45);">📡</div>',
@@ -315,7 +325,23 @@
         resultBox.textContent = 'Location permission was denied or your position could not be found.';
       }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
     });
-  });
+  }
+  function loadMap575(i) {
+    var urls = ['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
+    if (i >= urls.length) {
+      var status = document.getElementById('map-status');
+      status.hidden = false;
+      status.textContent = 'Interactive overlays unavailable. Basic map shown instead.';
+      document.getElementById('locate-me-btn').disabled = true;
+      return;
+    }
+    var script = document.createElement('script');
+    script.src = urls[i];
+    script.onload = function(){if(window.L) initMap575(); else loadMap575(i+1);};
+    script.onerror = function(){loadMap575(i+1);};
+    document.head.appendChild(script);
+  }
+  document.addEventListener('DOMContentLoaded', function(){loadMap575(0);});
 </script>
 <script src="assets/js/main.js"></script>
 
