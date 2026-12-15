@@ -62,7 +62,7 @@
       <div class="map-header">
         <div>
           <h3>Parma 575 Interactive Repeater Map</h3>
-          <p>Dark OpenStreetMap view with the Parma 575 repeater, nearby GMRS area markers, highlighted Northeast Ohio counties, live weather, and a locate-me distance tool.</p>
+          <p>OpenStreetMap view with the Parma 575 repeater, nearby GMRS area markers, highlighted Northeast Ohio counties, live weather, and a locate-me distance tool.</p>
         </div>
         <button id="locate-me-btn" class="btn btn-blue" type="button">📍 Locate Me</button>
       </div>
@@ -162,17 +162,10 @@
       zoomControl: true
     }).setView(repeaterLocation, 9);
 
-    var tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     }).addTo(map);
-
-    var tileErrors = 0;
-    tiles.on('tileerror', function () {
-      if (++tileErrors !== 2) return;
-      map.removeLayer(tiles);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
-    });
     setTimeout(function(){map.invalidateSize();}, 250);
     var parmaIcon = L.divIcon({
       className: 'parma-repeater-marker',
