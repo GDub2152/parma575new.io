@@ -580,6 +580,7 @@
   <p>Serving Parma and Northern Ohio GMRS operators &middot; Repeater callsign WRZV602</p>
   <p class="footer-links"><a href="index.html">Home</a> &middot; <a href="repeater.html">Repeater</a> &middot; <a href="solar.html">Solar</a> &middot; <a href="events.html">Events</a> &middot; <a href="contact.html">Contact</a></p>
 </div></footer>
+<script src="assets/js/solar575.js?v=201"></script>
 <script>
     let solarChart = null;
 
@@ -672,11 +673,11 @@
     }
 
     async function updateSolarData() {
-      const [sfi,kp] = await Promise.all([getSolarFlux(),getKIndex()]);
-      setSolarText('sfi', Number.isFinite(sfi)?Math.round(sfi):'N/A');
-      setSolarText('kIndex', Number.isFinite(kp)?kp:'N/A');
+      const {flux,kp}=await ParmaSolar.load();
+      setSolarText('sfi',flux?Math.round(flux.value):'N/A');
+      setSolarText('kIndex',kp?kp.value:'N/A');
       setSolarText('aIndex','N/A');
-      setSolarText('solarTime', Number.isFinite(sfi)||Number.isFinite(kp)?new Date().toISOString().slice(11,16):'Unavailable');
+      setSolarText('solarTime',`Flux: ${ParmaSolar.label(flux)} | Kp: ${ParmaSolar.label(kp)}`);
       for(const band of ['GMRS','2m','70cm']) {setSolarText('prop'+band,'See tropo forecast');setSolarText('status'+band,'NOT RATED');}
     }
 
