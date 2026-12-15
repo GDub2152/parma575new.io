@@ -517,78 +517,7 @@
       </div>
 
       <!-- Propagation Gauges -->
-      <div class="card">
-        <h2>📊 Band Propagation Status</h2>
-        <div class="propagation-dial">
-          <div class="dial-container">
-            <h3>GMRS</h3>
-            <div class="gauge">
-              <div class="gauge-needle" id="gaugeGMRS" style="transform: rotate(90deg)"></div>
-              <div class="gauge-inner">
-                <div class="gauge-value" id="gaugeValGMRS">--</div>
-                <div class="gauge-label">Condition</div>
-              </div>
-            </div>
-          </div>
-          <div class="dial-container">
-            <h3>2 Meter</h3>
-            <div class="gauge">
-              <div class="gauge-needle" id="gauge2m" style="transform: rotate(90deg)"></div>
-              <div class="gauge-inner">
-                <div class="gauge-value" id="gaugeVal2m">--</div>
-                <div class="gauge-label">Condition</div>
-              </div>
-            </div>
-          </div>
-          <div class="dial-container">
-            <h3>70cm</h3>
-            <div class="gauge">
-              <div class="gauge-needle" id="gauge70cm" style="transform: rotate(90deg)"></div>
-              <div class="gauge-inner">
-                <div class="gauge-value" id="gaugeVal70cm">--</div>
-                <div class="gauge-label">Condition</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Solar Index Chart -->
-      <div class="card">
-        <h2>📈 Solar Index Trends</h2>
-        <div class="chart-container">
-          <canvas id="solarChart"></canvas>
-        </div>
-      </div>
-
-      <!-- Solar Conditions Chart -->
-      <div class="card">
-        <h2>🎯 Conditions Guide</h2>
-        <div class="conditions-guide">
-          <div class="guide-item excellent">
-            <h4>Excellent ✓</h4>
-            <p>SFI > 150, A-Index < 10</p>
-            <span>Best propagation conditions</span>
-          </div>
-          <div class="guide-item good">
-            <h4>Good ✓</h4>
-            <p>SFI 100-150, A-Index 10-30</p>
-            <span>Normal propagation conditions</span>
-          </div>
-          <div class="guide-item fair">
-            <h4>Fair ~</h4>
-            <p>SFI 50-100, A-Index 30-60</p>
-            <span>Degraded propagation</span>
-          </div>
-          <div class="guide-item poor">
-            <h4>Poor ✗</h4>
-            <p>SFI < 50, A-Index > 60</p>
-            <span>Poor propagation conditions</span>
-          </div>
-        </div>
-      </div>
-
-
+      <div class="card"><h2>Regional VHF / UHF propagation</h2><p>Solar flux and Kp do not establish local GMRS, 2m or 70cm signal range. Terrain, antennas and atmospheric refractivity matter. A daily A-index is not derived from a single Kp reading.</p><a class="btn btn-blue" href="https://www.dxinfocentre.com/tropo.html" target="_blank" rel="noopener">Tropospheric forecast ↗</a></div>
       <!-- Live Solar / Propagation Images -->
       <div class="card">
         <h2>🌐 Live Space Weather & Propagation</h2>
@@ -694,8 +623,7 @@
 
     async function getSolarFlux() {
       const urls = [
-        'https://services.swpc.noaa.gov/products/summary/10cm-flux.json',
-        'https://services.swpc.noaa.gov/json/solar-cycle/observed-solar-cycle-indices.json'
+        'https://services.swpc.noaa.gov/products/summary/10cm-flux.json'
       ];
       for (const url of urls) {
         try {
@@ -744,83 +672,12 @@
     }
 
     async function updateSolarData() {
-      try {
-        const [sfi, kIndexRaw] = await Promise.all([getSolarFlux(), getKIndex()]);
-        const sfiValue = Number.isFinite(sfi) ? Math.round(sfi) : 0;
-        const kIndex = Number.isFinite(kIndexRaw) ? Math.round(kIndexRaw * 10) / 10 : 0;
-        const aIndex = kpToAIndex(kIndex);
-
-        setSolarText('sfi', sfiValue || 'N/A');
-        setSolarText('aIndex', aIndex);
-        setSolarText('kIndex', kIndex);
-        setSolarText('solarTime', new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }));
-
-        let propGMRS = 'Excellent', statusGMRS = 'excellent', angleGMRS = 45;
-        let prop2m = 'Normal', status2m = 'normal', angle2m = 90;
-        let prop70cm = 'Normal', status70cm = 'normal', angle70cm = 90;
-
-        if (aIndex > 100 || kIndex > 7) {
-          propGMRS = 'Fair'; statusGMRS = 'fair'; angleGMRS = 225;
-        } else if (aIndex > 60) {
-          propGMRS = 'Good'; statusGMRS = 'good'; angleGMRS = 135;
-        }
-
-        if (aIndex > 60 || kIndex > 6) {
-          prop2m = 'Degraded'; prop70cm = 'Degraded'; status2m = 'degraded'; status70cm = 'degraded'; angle2m = 315; angle70cm = 315;
-        } else if (sfiValue > 150 && aIndex < 15) {
-          prop2m = 'Excellent'; prop70cm = 'Excellent'; status2m = 'excellent'; status70cm = 'excellent'; angle2m = 45; angle70cm = 45;
-        } else if (sfiValue > 100 && aIndex < 30) {
-          prop2m = 'Good'; prop70cm = 'Good'; status2m = 'good'; status70cm = 'good'; angle2m = 135; angle70cm = 135;
-        } else if (sfiValue > 80 && aIndex < 45) {
-          prop2m = 'Fair'; prop70cm = 'Fair'; status2m = 'fair'; status70cm = 'fair'; angle2m = 225; angle70cm = 225;
-        }
-
-        if (kIndex >= 7) {
-          prop2m += ' (Aurora)';
-          prop70cm += ' (Aurora)';
-        }
-
-        setSolarText('propGMRS', propGMRS);
-        setSolarText('prop2m', prop2m);
-        setSolarText('prop70cm', prop70cm);
-
-        const badges = [
-          ['statusGMRS', propGMRS, statusGMRS],
-          ['status2m', prop2m, status2m],
-          ['status70cm', prop70cm, status70cm]
-        ];
-        badges.forEach(([id, text, cls]) => {
-          const el = document.getElementById(id);
-          if (el) { el.textContent = text.split(' ')[0].toUpperCase(); el.className = 'status-badge ' + cls; }
-        });
-
-        const gauges = [
-          ['gaugeGMRS', angleGMRS, 'gaugeValGMRS', propGMRS],
-          ['gauge2m', angle2m, 'gaugeVal2m', prop2m],
-          ['gauge70cm', angle70cm, 'gaugeVal70cm', prop70cm]
-        ];
-        gauges.forEach(([needleId, angle, valueId, text]) => {
-          const needle = document.getElementById(needleId);
-          if (needle) needle.style.transform = `rotate(${angle}deg)`;
-          setSolarText(valueId, text.split(' ')[0]);
-        });
-
-        if (window.Chart && sfiValue) updateSolarChart(sfiValue, aIndex, kIndex);
-      } catch (error) {
-        console.error('Solar data update failed:', error);
-        setSolarText('sfi', 'N/A');
-        setSolarText('aIndex', 'N/A');
-        setSolarText('kIndex', 'N/A');
-        setSolarText('propGMRS', 'Normal');
-        setSolarText('prop2m', 'Normal');
-        setSolarText('prop70cm', 'Normal');
-        setSolarText('statusGMRS', 'NORMAL');
-        setSolarText('status2m', 'NORMAL');
-        setSolarText('status70cm', 'NORMAL');
-        setSolarText('gaugeValGMRS', 'Normal');
-        setSolarText('gaugeVal2m', 'Normal');
-        setSolarText('gaugeVal70cm', 'Normal');
-      }
+      const [sfi,kp] = await Promise.all([getSolarFlux(),getKIndex()]);
+      setSolarText('sfi', Number.isFinite(sfi)?Math.round(sfi):'N/A');
+      setSolarText('kIndex', Number.isFinite(kp)?kp:'N/A');
+      setSolarText('aIndex','N/A');
+      setSolarText('solarTime', Number.isFinite(sfi)||Number.isFinite(kp)?new Date().toISOString().slice(11,16):'Unavailable');
+      for(const band of ['GMRS','2m','70cm']) {setSolarText('prop'+band,'See tropo forecast');setSolarText('status'+band,'NOT RATED');}
     }
 
     function updateSolarChart(sfi, aIndex, kIndex) {

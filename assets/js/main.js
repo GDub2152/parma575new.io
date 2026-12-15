@@ -21,7 +21,7 @@ function setupClock() {
 
   const updateClock = () => {
     const now = new Date();
-    localTimeEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    localTimeEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "America/New_York", hour12: false });
     utcTimeEl.textContent = now.toUTCString().split(" ")[4] + " UTC";
   };
   updateClock();
@@ -66,29 +66,31 @@ function setupWeather() {
     setText("feelsLike", "--");
     setText("weatherIcon", "⚠️");
     setText("weatherStatus", "Offline");
+    document.getElementById("weatherForecast")?.replaceChildren();
     setText("weatherUpdated", "Unable to update");
   }
 
   function renderForecast(daily) {
     const target = document.getElementById("weatherForecast");
     if (!target || !daily || !daily.time) return;
-    const dayNames = ["Today", "Tomorrow", "Next Day"];
-    target.innerHTML = daily.time.slice(0, 3).map((date, index) => {
+    const dayNames = ["Today", "Tomorrow"];
+    target.innerHTML = daily.time.slice(0, 7).map((date, index) => {
       const hi = Math.round(daily.temperature_2m_max[index]);
       const lo = Math.round(daily.temperature_2m_min[index]);
       const code = daily.weather_code ? daily.weather_code[index] : null;
       const icon = (weatherCodes[Number(code)] || ["", "🌤️"])[1];
-      return `<div><small>${dayNames[index]}</small><b>${icon} ${hi}°/${lo}°</b></div>`;
+      return `<div><small>${dayNames[index] || new Date(date + "T12:00:00").toLocaleDateString("en-US", {weekday:"short"})}</small><b>${icon} ${hi}°/${lo}°</b></div>`;
     }).join("");
   }
 
   async function updateWeather() {
     setText("weatherStatus", "Updating");
-    const openMeteoUrl = "https://api.open-meteo.com/v1/forecast?latitude=41.4048&longitude=-81.7229&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,pressure_msl&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York";
+    const openMeteoUrl = "https://api.open-meteo.com/v1/forecast?latitude=41.4048&longitude=-81.7229&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,pressure_msl&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York";
 
     try {
       const data = await fetchJson(openMeteoUrl);
       const current = data.current || {};
+      if (!Number.isFinite(current.temperature_2m)) throw new Error("Missing weather data");
       const temp = Number(current.temperature_2m);
       const feels = Number(current.apparent_temperature);
       const humidity = Number(current.relative_humidity_2m);
@@ -101,7 +103,7 @@ function setupWeather() {
       setText("weatherDesc", condition[0]);
       setText("weatherIcon", condition[1]);
       setText("humidity", Number.isFinite(humidity) ? `${Math.round(humidity)}%` : "--");
-      setText("wind", Number.isFinite(wind) ? `${Math.round(wind)} mph` : "--");
+      setText("wind", Number.isFinite(wind) ? `${Math.round(wind)} mph${Number.isFinite(current.wind_gusts_10m) ? ` / G${Math.round(current.wind_gusts_10m)}` : ""}` : "--");
       setText("barometer", Number.isFinite(pressure) ? `${pressure.toFixed(2)} inHg` : "--");
       setText("feelsLike", Number.isFinite(feels) ? `${Math.round(feels)}°F` : "--");
       renderForecast(data.daily);
