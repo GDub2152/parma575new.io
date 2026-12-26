@@ -1,6 +1,6 @@
 PARMA 575 — LIVE DISCORD BOX
 
-The homepage now includes a Discord Server card immediately below Current Time.
+The homepage now includes a Discord Server card directly below the Bigfoot logo.
 It refreshes every 60 seconds. It uses public Discord endpoints (no bot/token/API key).
 
 Server: Parma 575

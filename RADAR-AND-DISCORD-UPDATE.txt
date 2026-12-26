@@ -1,0 +1,10 @@
+Homepage update:
+- Discord moved directly below the Bigfoot logo with neon green, purple and blue.
+- The standalone Join Discord button moved beside Donate in the header.
+- Radar refreshes every three minutes with a manual refresh button. If the
+  official Cleveland animation fails, the official latest still radar is tried.
+  If both fail, a status message and interactive NOAA radar link remain available.
+- No API keys are required.
+Deploy index.html, assets/css/style.css, and assets/js/radar575.js.
+If upgrading from before the original Discord update, also deploy
+assets/js/discord575.js or use the full ZIP.

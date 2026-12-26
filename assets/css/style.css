@@ -997,3 +997,41 @@ a:focus-visible,button:focus-visible{outline:3px solid #63c5ff;outline-offset:2p
 .discord575-members li { display: flex; align-items: center; gap: 9px; padding: 6px 2px; border-bottom: 1px solid rgba(99,197,255,.12); font-size: 14px; overflow-wrap: anywhere; }
 .discord575-members li img { width: 28px; height: 28px; border-radius: 50%; flex: 0 0 28px; object-fit: cover; }
 .discord575-join { width: 100%; padding: 9px 14px; }
+
+/* Neon Bigfoot palette: Discord card and header action */
+.home575 .mast575 {align-items:center;}
+.home575 .hero-logo-panel .discord575 {
+  box-sizing:border-box; width:100%; max-width:520px; margin:14px 0 2px;
+  text-align:left; padding:16px; background:linear-gradient(145deg,#101321,#080c14 65%,#0b1915);
+  border:1px solid #b56aff; border-radius:14px;
+  box-shadow:0 0 16px #974df33b,inset 0 0 20px #3e65ff12;
+}
+.home575 .discord575-header h3 { color:#a7ff83; font-size:16px; letter-spacing:1.3px; text-shadow:0 0 9px #69df7545; }
+.home575 .discord575-count { color:#abd2ff; background:#141c31; border:1px solid #3d5783; }
+.home575 .discord575-count[data-live="true"] { color:#a7ff83; background:#14291b; border-color:#518d51; }
+.home575 .discord575-count[data-live="true"] .discord575-dot { background:#8ffa6d;box-shadow:0 0 8px #80f660; }
+.home575 .hero-logo-panel .discord575-status { font-size:13px; margin:10px 0; color:#c9d5e5; }
+.home575 .discord575-members { max-height:160px; scrollbar-color:#8250ae #111923; }
+.home575 .discord575-members li { border-color:#8e5cc42a; color:#e4efff; }
+.home575 .discord575-join,.home575 .nav-discord575 {
+  background:linear-gradient(120deg,#273d87,#6633a3);border:1px solid #be80ff;
+  box-shadow:0 0 14px #8a5eff30;color:#fff!important;
+}
+.home575 .discord575-join:hover,.home575 .nav-discord575:hover { background:linear-gradient(120deg,#344ba5,#7b43b9); }
+.home575 .nav-actions { display:flex; justify-content:flex-end; }
+.home575 .hero-buttons { width:100%; }
+@media(max-width:1050px) { .home575 .nav-actions {width:auto; margin-left:auto;} }
+@media(max-width:600px) {
+  .home575 .nav-actions {width:100%;justify-content:center;gap:8px;}
+  .home575 .nav-actions .btn {width:auto;flex:1 1 120px; padding:10px 12px;}
+}
+
+/* Cleveland radar: keep a stable frame and always provide a working external link */
+.radar575-frame { min-height:100px; border-radius:8px; overflow:hidden; background:#071524; }
+.radar575-frame img { display:block; width:100%; height:auto; }
+.radar575-frame img[hidden],.radar575-placeholder[hidden] { display:none; }
+.radar575-placeholder { min-height:140px; display:grid; align-content:center; text-align:center; padding:18px; color:#b7c9dc; }
+.radar575-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:12px; }
+.radar575-refresh { color:#9cddff; background:#102a42; border:1px solid #355b7b; border-radius:7px; cursor:pointer; font:inherit; padding:6px 10px; }
+.radar575-refresh:hover { background:#183b59; }
+.radar575-refresh:disabled { opacity:.6; cursor:wait; }
