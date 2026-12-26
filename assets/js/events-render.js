@@ -1,9 +1,6 @@
-function renderParma575Events(targetId, mode) {
-  const target = document.getElementById(targetId);
-  if (!target || typeof EVENTS === "undefined") return;
-
+// Shows events from events-data.js in any element marked data-events="compact" or data-events="detail".
+function renderParma575Events(target, mode) {
   const activeEvents = EVENTS.filter(event => event.active);
-  const section = target.closest("section");
 
   if (activeEvents.length === 0) {
     target.innerHTML = mode === "compact"
@@ -15,8 +12,8 @@ function renderParma575Events(targetId, mode) {
   target.innerHTML = activeEvents.map(event => {
     if (mode === "compact") {
       return `
-        <div class="event-row dynamic-event-row">
-          <img src="${event.image}" alt="${event.title}">
+        <div class="event-row">
+          <img src="${event.image}" alt="${event.title}" loading="lazy">
           <div>
             <h3>${event.title}</h3>
             <p>${event.date} • ${event.time}<br>${event.location}</p>
@@ -30,16 +27,16 @@ function renderParma575Events(targetId, mode) {
     }
 
     return `
-      <article class="card event-detail-card event-detail-modern">
+      <article class="card event-detail-card">
         <div class="event-hero-grid">
           <div class="event-flyer-panel">
             <img class="event-detail-image" src="${event.image}" alt="${event.title}">
           </div>
           <aside class="event-rsvp-panel" aria-label="RSVP information">
-            <h3>Scan to RSVP</h3>
-            <img class="event-qr-image" src="${event.qrImage}" alt="QR code for Parma 575 picnic RSVP form">
-            <a class="btn btn-green event-rsvp-button" href="${event.buttonLink}" target="_blank" rel="noopener">${event.buttonText}</a>
-            <p class="event-rsvp-note">Open your phone camera and scan the QR code, or use the RSVP button.</p>
+            <h3>${event.qrImage ? "Scan to RSVP" : "RSVP"}</h3>
+            ${event.qrImage ? `<img class="event-qr-image" src="${event.qrImage}" alt="QR code for the RSVP form">` : ""}
+            <a class="btn btn-green" href="${event.buttonLink}" target="_blank" rel="noopener">${event.buttonText}</a>
+            ${event.qrImage ? `<p class="event-rsvp-note">Open your phone camera and scan the QR code, or use the RSVP button.</p>` : ""}
           </aside>
         </div>
         <div class="event-info-block">
@@ -57,3 +54,5 @@ function renderParma575Events(targetId, mode) {
     `;
   }).join("");
 }
+
+document.querySelectorAll("[data-events]").forEach((target) => renderParma575Events(target, target.dataset.events));

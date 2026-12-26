@@ -2,84 +2,97 @@
   "generated": true,
   "albums": [
     {
-      "id": "parma-575-photos",
       "title": "Parma 575 Photos",
-      "cover": "assets/gallery/Aero%20Mobile%20Ant.jpg",
       "photos": [
         {
           "name": "Aero Mobile Ant",
           "alt": "Aero Mobile Ant",
-          "src": "assets/gallery/Aero%20Mobile%20Ant.jpg"
+          "src": "assets/gallery/Aero%20Mobile%20Ant.jpg",
+          "thumb": "assets/gallery-thumbs/9a15fbae754d27ab.webp"
         },
         {
           "name": "Aero Mobile Panel",
           "alt": "Aero Mobile Panel",
-          "src": "assets/gallery/Aero%20Mobile%20Panel.jpeg"
+          "src": "assets/gallery/Aero%20Mobile%20Panel.jpeg",
+          "thumb": "assets/gallery-thumbs/b1041db48b1d13df.webp"
         },
         {
           "name": "Aero Mobile Rick",
           "alt": "Aero Mobile Rick",
-          "src": "assets/gallery/Aero%20Mobile%20Rick.jpeg"
+          "src": "assets/gallery/Aero%20Mobile%20Rick.jpeg",
+          "thumb": "assets/gallery-thumbs/5560cc609cdb2df1.webp"
         },
         {
           "name": "Aero Mobile Tower",
           "alt": "Aero Mobile Tower",
-          "src": "assets/gallery/Aero%20Mobile%20Tower.jpeg"
+          "src": "assets/gallery/Aero%20Mobile%20Tower.jpeg",
+          "thumb": "assets/gallery-thumbs/44dd8e20cded699e.webp"
         },
         {
           "name": "Aero Mobile View 01",
           "alt": "Aero Mobile View 01",
-          "src": "assets/gallery/Aero%20Mobile%20View%2001.jpeg"
+          "src": "assets/gallery/Aero%20Mobile%20View%2001.jpeg",
+          "thumb": "assets/gallery-thumbs/f0fb0bc93098e2ad.webp"
         },
         {
           "name": "Aero Mobile View 02",
           "alt": "Aero Mobile View 02",
-          "src": "assets/gallery/Aero%20Mobile%20View%2002.jpeg"
+          "src": "assets/gallery/Aero%20Mobile%20View%2002.jpeg",
+          "thumb": "assets/gallery-thumbs/f01b47a2dbed741f.webp"
         },
         {
           "name": "900 KW Backup Diesel Generator",
           "alt": "Parma575 Photos - 900 KW Backup Diesel Generator",
-          "src": "assets/gallery/Parma575%20Photos/900%20KW%20Backup%20Diesel%20Generator.jpg"
+          "src": "assets/gallery/Parma575%20Photos/900%20KW%20Backup%20Diesel%20Generator.jpg",
+          "thumb": "assets/gallery-thumbs/705797cddae2e6c8.webp"
         },
         {
           "name": "Coverage Area",
           "alt": "Parma575 Photos - Coverage Area",
-          "src": "assets/gallery/Parma575%20Photos/Coverage%20Area.jpg"
+          "src": "assets/gallery/Parma575%20Photos/Coverage%20Area.jpg",
+          "thumb": "assets/gallery-thumbs/8e5d10e3e2381cc2.webp"
         },
         {
           "name": "Rick at the news desk",
           "alt": "Parma575 Photos - Rick at the news desk",
-          "src": "assets/gallery/Parma575%20Photos/Rick%20at%20the%20news%20desk.jpg"
+          "src": "assets/gallery/Parma575%20Photos/Rick%20at%20the%20news%20desk.jpg",
+          "thumb": "assets/gallery-thumbs/fa3fb8abb6b0ea93.webp"
         },
         {
-          "name": "PXL 20260802 155757068 1",
-          "alt": "PXL 20260802 155757068 1",
-          "src": "assets/gallery/PXL_20260802_155757068_1.jpg"
+          "name": "Parma 575 photo",
+          "alt": "Parma 575 photo",
+          "src": "assets/gallery/PXL_20260802_155757068_1.jpg",
+          "thumb": "assets/gallery-thumbs/dbcefe03471b0fc8.webp"
         },
         {
           "name": "575Tower",
           "alt": "Repeater Projects - 575Tower",
-          "src": "assets/gallery/Repeater%20Projects/575Tower.png"
+          "src": "assets/gallery/Repeater%20Projects/575Tower.png",
+          "thumb": "assets/gallery-thumbs/58ae6aeb285eee3d.webp"
         },
         {
           "name": "Group",
           "alt": "Summer Picnic 2026 - Group",
-          "src": "assets/gallery/Summer%20Picnic%202026/Group.jpg"
+          "src": "assets/gallery/Summer%20Picnic%202026/Group.jpg",
+          "thumb": "assets/gallery-thumbs/a87c830073404a03.webp"
         },
         {
           "name": "Prize winners",
           "alt": "Summer Picnic 2026 - Prize winners",
-          "src": "assets/gallery/Summer%20Picnic%202026/Prize%20winners.png"
+          "src": "assets/gallery/Summer%20Picnic%202026/Prize%20winners.png",
+          "thumb": "assets/gallery-thumbs/53714651924c3cf0.webp"
         },
         {
           "name": "Rick Radio",
           "alt": "Summer Picnic 2026 - Rick Radio",
-          "src": "assets/gallery/Summer%20Picnic%202026/Rick%20Radio.jpg"
+          "src": "assets/gallery/Summer%20Picnic%202026/Rick%20Radio.jpg",
+          "thumb": "assets/gallery-thumbs/9190e56876773aab.webp"
         },
         {
           "name": "The Grill",
           "alt": "Summer Picnic 2026 - The Grill",
-          "src": "assets/gallery/Summer%20Picnic%202026/The%20Grill.jpg"
+          "src": "assets/gallery/Summer%20Picnic%202026/The%20Grill.jpg",
+          "thumb": "assets/gallery-thumbs/ceb1190ebb6dc065.webp"
         }
       ]
     }

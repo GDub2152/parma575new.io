@@ -5,16 +5,13 @@
   const state = { photos: [], lightboxIndex: 0 };
   const $ = (id) => document.getElementById(id);
 
-  document.addEventListener("DOMContentLoaded", init);
-
   async function init() {
-    if (!$(`photoGrid`)) return;
+    if (!$("photoGrid")) return;
     setupLightbox();
 
     try {
-      const response = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-store" });
-      if (!response.ok) throw new Error(`Gallery data returned ${response.status}`);
-      const data = await response.json();
+      // "no-cache" re-checks with the server but skips the download when nothing changed.
+      const data = await Parma575.getJson(DATA_URL, { cache: "no-cache" });
       const albums = Array.isArray(data.albums) ? data.albums : [];
       state.photos = albums.flatMap((album) => Array.isArray(album.photos) ? album.photos : []);
       renderPhotos();
@@ -38,7 +35,7 @@
 
     grid.innerHTML = state.photos.map((photo, index) => `
       <button class="photo-card" type="button" data-index="${index}" aria-label="Open ${escapeAttr(photo.alt || photo.name || "photo")}">
-        <img src="${escapeAttr(photo.src)}" alt="${escapeAttr(photo.alt || photo.name || "Parma 575 photo")}" loading="lazy" decoding="async">
+        <img src="${escapeAttr(photo.thumb || photo.src)}" alt="${escapeAttr(photo.alt || photo.name || "Parma 575 photo")}" loading="lazy" decoding="async">
       </button>`).join("");
 
     grid.querySelectorAll(".photo-card").forEach((button) => {
@@ -77,11 +74,13 @@
     renderLightbox();
     $("galleryLightbox").hidden = false;
     document.body.style.overflow = "hidden";
+    document.querySelector(".lightbox-close").focus();
   }
 
   function closeLightbox() {
     $("galleryLightbox").hidden = true;
     document.body.style.overflow = "";
+    document.querySelector(`.photo-card[data-index="${state.lightboxIndex}"]`)?.focus();
   }
 
   function moveLightbox(direction) {
@@ -110,4 +109,6 @@
   function escapeAttr(value) {
     return escapeHtml(value).replace(/'/g, "&#39;");
   }
+
+  init();
 })();

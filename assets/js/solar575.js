@@ -1,9 +1,75 @@
-window.ParmaSolar=(()=>{
- const base='https://services.swpc.noaa.gov/products/';
- const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
- function parse(d,keys,min,max){let rows=Array.isArray(d)?(Array.isArray(d[0])?d.slice(1).map(r=>Object.fromEntries(d[0].map((k,i)=>[k,r[i]]))):d):[d];for(const row of rows.reverse()){for(const [k,v] of Object.entries(row||{})){if(keys.includes(norm(k))&&v!==null&&String(v).trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max)return Number(v);}}throw Error('Invalid NOAA reading');}
- async function json(url){const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json();}finally{clearTimeout(t);}}
- async function load(){const snapshot=json('assets/data/solar575.json').catch(()=>({}));const specs={flux:[['summary/10cm-flux.json'],['observedflux','flux','f107'],1,1000],kp:[['noaa-planetary-k-index.json','noaa-estimated-planetary-k-index-1-minute.json'],['kp','kpindex','estimatedkp','kindex','planetarykindex'],0,9]};return Object.fromEntries(await Promise.all(Object.entries(specs).map(async ([key,[paths,keys,min,max]])=>{let best;try{best=JSON.parse(localStorage.getItem('parma575-'+key));}catch{};const valid=x=>x&&typeof x.value==='number'&&x.value>=min&&x.value<=max&&Number.isFinite(Date.parse(x.retrieved));const saved=(await snapshot)[key];if(valid(saved)&&(!valid(best)||Date.parse(saved.retrieved)>Date.parse(best.retrieved)))best=saved;for(const path of paths){try{best={value:parse(await json(base+path),keys,min,max),retrieved:new Date().toISOString()};break;}catch{}}if(valid(best)){try{localStorage.setItem('parma575-'+key,JSON.stringify(best));}catch{}return [key,best];}return [key,null];})));}
- function label(x){return x?new Date(x.retrieved).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET'+(Date.now()-Date.parse(x.retrieved)>3600000?' (cached)':''):'unavailable';}
- return {load,label,parse};
+// NOAA solar flux and planetary Kp, for the home and solar pages.
+// Order of preference: live NOAA, then the newest of (last visit, copy saved at deploy).
+(() => {
+  "use strict";
+  const { setText, getJson, every } = Parma575;
+  const NOAA = "https://services.swpc.noaa.gov/products/";
+  const READINGS = {
+    flux: {
+      paths: ["summary/10cm-flux.json"],
+      fields: ["observedflux", "flux", "f107"], min: 1, max: 1000
+    },
+    kp: {
+      paths: ["noaa-planetary-k-index.json", "noaa-estimated-planetary-k-index-1-minute.json"],
+      fields: ["kp", "kpindex", "estimatedkp", "kindex", "planetarykindex"], min: 0, max: 9
+    }
+  };
+  const normalize = (name) => String(name).toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  // NOAA sends one object, a list of objects, or a table whose first row is the headings.
+  function latestValue(data, { fields, min, max }) {
+    let rows = Array.isArray(data) ? data : [data];
+    if (Array.isArray(rows[0])) {
+      const headings = rows[0];
+      rows = rows.slice(1).map((row) => Object.fromEntries(headings.map((name, i) => [name, row[i]])));
+    }
+    for (const row of [...rows].reverse()) {
+      for (const [name, raw] of Object.entries(row || {})) {
+        if (!fields.includes(normalize(name)) || raw === null || String(raw).trim() === "") continue;
+        const value = Number(raw);
+        if (value >= min && value <= max) return value;
+      }
+    }
+    throw new Error("No valid NOAA reading");
+  }
+
+  const isValid = (reading, { min, max }) => typeof reading?.value === "number"
+    && reading.value >= min && reading.value <= max && Number.isFinite(Date.parse(reading.retrieved));
+
+  async function loadReading(key) {
+    const spec = READINGS[key];
+    const storageKey = `parma575-${key}`;
+    for (const path of spec.paths) {
+      try {
+        const reading = { value: latestValue(await getJson(NOAA + path), spec), retrieved: new Date().toISOString() };
+        try { localStorage.setItem(storageKey, JSON.stringify(reading)); } catch { /* storage is optional */ }
+        return reading;
+      } catch { /* try the next source */ }
+    }
+    const saved = [];
+    try { saved.push(JSON.parse(localStorage.getItem(storageKey))); } catch { /* nothing saved */ }
+    try { saved.push((await getJson("assets/data/solar575.json"))[key]); } catch { /* not deployed yet */ }
+    return saved.filter((reading) => isValid(reading, spec))
+      .sort((a, b) => Date.parse(b.retrieved) - Date.parse(a.retrieved))[0] || null;
+  }
+
+  function label(reading) {
+    if (!reading) return "unavailable";
+    const time = new Date(reading.retrieved).toLocaleString("en-US", { timeZone: "America/New_York" });
+    return `${time} ET${Date.now() - Date.parse(reading.retrieved) > 3600000 ? " (cached)" : ""}`;
+  }
+
+  every(5, async () => {
+    const [flux, kp] = await Promise.all([loadReading("flux"), loadReading("kp")]);
+    const fluxText = flux ? flux.value.toFixed(0) : "—";
+    const kpText = kp ? kp.value.toFixed(2) : "—";
+    // Home page
+    setText("homeFlux", fluxText);
+    setText("homeKp", kpText);
+    setText("solarUpdate", `NOAA retrieved: Flux ${label(flux)} • Kp ${label(kp)}`);
+    // Solar page
+    setText("sfi", fluxText);
+    setText("kIndex", kpText);
+    setText("solarTime", `Flux ${label(flux)} • Kp ${label(kp)}`);
+  });
 })();

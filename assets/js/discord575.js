@@ -11,19 +11,8 @@
   const widgetUrl = "https://discord.com/api/guilds/" + serverId + "/widget.json";
   const inviteUrl = "https://discord.com/api/v10/invites/" + inviteCode + "?with_counts=true";
   const validCount = value => Number.isInteger(value) && value >= 0;
+  const getJson = url => Parma575.getJson(url, { credentials: "omit" });
   let busy = false;
-
-  async function getJson(url) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
-    try {
-      const response = await fetch(url, { credentials: "omit", signal: controller.signal });
-      if (!response.ok) throw new Error("Discord HTTP " + response.status);
-      return await response.json();
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
 
   function showCount(value) {
     countText.textContent = value.toLocaleString("en-US") + " online";
@@ -90,6 +79,5 @@
     }
   }
 
-  refresh();
-  setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+  Parma575.every(1, refresh);
 })();

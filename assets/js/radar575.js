@@ -58,6 +58,6 @@
     }
   }
   button.addEventListener("click", refresh);
-  refresh();
-  setInterval(() => { if (!document.hidden) refresh(); }, 180000);
+  // The animation is a large file, so it only starts loading when the card is near the screen.
+  Parma575.whenNear(placeholder, () => Parma575.every(5, refresh));
 })();

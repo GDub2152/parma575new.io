@@ -5,7 +5,8 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    - cron: "17,47 * * * *"
+    # Refreshes the backup copy of the NOAA readings. Kp is published every 3 hours.
+    - cron: "17 */3 * * *"
 
 permissions:
   contents: read
@@ -32,15 +33,22 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build photo gallery
-        run: python3 scripts/build-gallery.py
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow || echo "Pillow unavailable, skipping previews"
+          python3 scripts/build-gallery.py
 
       - name: Fetch NOAA solar data
         run: python3 scripts/fetch-solar.py
 
+      - name: Collect public files
+        run: |
+          mkdir _site
+          cp -r *.html favicon.ico apple-touch-icon.png assets archive docs _site/
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: "."
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment

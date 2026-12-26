@@ -9,14 +9,19 @@
 <meta name="theme-color" content="#07111f">
 <link rel="canonical" href="https://parma575.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Parma 575 GMRS Radio Group">
-<meta property="og:title" content="Home | Parma 575 GMRS Radio Group"><meta property="og:description" content="Parma 575 GMRS Radio Group serving Northern Ohio.">
+<meta property="og:title" content="Home | Parma 575 GMRS Radio Group"><meta property="og:description" content="Parma 575 GMRS Radio Group in Northern Ohio: WRZV602 repeater details, live Parma weather, Cleveland radar, and band conditions.">
 <meta property="og:url" content="https://parma575.com/"><meta property="og:image" content="https://parma575.com/assets/images/og-image.jpg">
-
-<meta name="description" content="Parma 575 GMRS Radio Group serving Northern Ohio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=discord2">
+<meta name="description" content="Parma 575 GMRS Radio Group in Northern Ohio: WRZV602 repeater details, live Parma weather, Cleveland radar, and band conditions.">
+<link rel="preload" href="assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/weather575.js" defer></script>
+<script src="assets/js/solar575.js" defer></script>
+<script src="assets/js/alerts575.js" defer></script>
+<script src="assets/js/discord575.js" defer></script>
+<script src="assets/js/radar575.js" defer></script>
+<script src="assets/js/events-data.js" defer></script>
+<script src="assets/js/events-render.js" defer></script>
 </head>
 <body class="home575">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -28,21 +33,21 @@
     </a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
     <nav class="nav-links" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="repeater.html">Repeater</a><a href="solar.html">Solar</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="downloads.html">Downloads</a><a href="join.html">Join</a><a href="contact.html">Contact</a></nav>
-    <div class="nav-actions"><a class="btn btn-green" href="https://www.gofundme.com/f/Parma-575-GMRS-repeater-covering-Northern-Ohio" target="_blank" rel="noopener">Donate</a><a class="btn nav-discord575" href="https://discord.gg/bF5Tqr7bXG" target="_blank" rel="noopener noreferrer">Join Discord</a></div>
+    <div class="nav-actions"><a class="btn btn-green" href="https://www.gofundme.com/f/Parma-575-GMRS-repeater-covering-Northern-Ohio" target="_blank" rel="noopener">Donate</a><a class="btn btn-discord" href="https://discord.gg/bF5Tqr7bXG" target="_blank" rel="noopener noreferrer">Join Discord</a></div>
   </div>
 </header>
 <main id="main">
 <section class="mast575 container"><div class="hero-logo-panel">
       <h1 class="sr-only">Parma 575 GMRS Radio Group</h1>
-      <img class="hero-bigfoot-logo" src="assets/images/Bigfoot_Neon_Logo_01.webp" alt="Parma 575 Bigfoot GMRS Repeater neon logo">
-      <section class="widget dashboard-card discord575" aria-labelledby="discord575-title">
+      <img class="hero-bigfoot-logo" src="assets/images/Bigfoot_Neon_Logo_01.webp" alt="Parma 575 Bigfoot GMRS Repeater neon logo" width="823" height="729" fetchpriority="high">
+      <section class="discord575" aria-labelledby="discord575-title">
         <div class="discord575-header">
           <h3 id="discord575-title">Discord Server</h3>
           <span id="discord575-count" class="discord575-count" aria-live="polite"><span class="discord575-dot"></span><span id="discord575-count-text">Checking online…</span></span>
         </div>
         <p id="discord575-status" class="discord575-status" aria-live="polite">Loading Parma 575 members…</p>
         <ul id="discord575-members" class="discord575-members" aria-label="Online Discord members" hidden></ul>
-        <a class="btn discord575-join" href="https://discord.gg/bF5Tqr7bXG" target="_blank" rel="noopener noreferrer">Join Our Discord ↗</a>
+        <a class="btn btn-discord discord575-join" href="https://discord.gg/bF5Tqr7bXG" target="_blank" rel="noopener noreferrer">Join Our Discord ↗</a>
         <noscript><p>Open Discord to see who's online.</p></noscript>
       </section>
       <p>Connecting friends, families, and emergency communicators through General Mobile Radio Service across Cuyahoga County, Ohio and surrounding counties.</p>
@@ -51,9 +56,10 @@
       </div>
     </div>
 
-    <div class="mast-info"><span class="eyebrow">NORTHERN OHIO • WRZV602</span><h2>Radio &amp; Weather Center</h2><p>Local conditions, space weather and radio propagation in one place.</p><div class="widget repeater-status-widget dashboard-card repeater-card-top">
+    <div class="mast-info"><span class="eyebrow">NORTHERN OHIO • WRZV602</span><h2>Radio &amp; Weather Center</h2><p>Local conditions, space weather and radio propagation in one place.</p>
+      <div class="widget">
         <h3>Repeater Details</h3>
-        <div class="repeater-status-grid">
+        <div class="tile-grid repeater-specs">
           <div><span>Downlink</span><b>462.575</b><small>MHz</small></div>
           <div><span>Uplink</span><b>467.575</b><small>MHz</small></div>
           <div><span>Offset</span><b>+5.0</b><small>MHz</small></div>
@@ -61,17 +67,17 @@
         </div>
       </div>
 
-      <div class="widget dashboard-card time-card-top">
+      <div class="widget">
         <h3>Current Time</h3>
-        <div class="time-grid dashboard-time-grid">
-          <div class="time-box"><h4>Local Time</h4><div id="localTime" class="clock">--:--:--</div></div>
-          <div class="time-box"><h4>UTC / Zulu</h4><div id="utcTime" class="clock">--:--:-- UTC</div></div>
+        <div class="tile-grid clock-tiles">
+          <div><h4>Local Time</h4><div id="localTime" class="clock">--:--:--</div></div>
+          <div><h4>UTC / Zulu</h4><div id="utcTime" class="clock">--:--:-- UTC</div></div>
         </div>
       </div>
 
     </div></section>
 <section class="container dashboard575" aria-label="Weather and propagation">
-<div class="widget weather-dashboard-card dashboard-card weather-card-top">
+<div class="widget">
         <div class="weather-header-row">
           <h3>Parma Weather</h3>
           <span id="weatherStatus" class="weather-status-pill">Updating</span>
@@ -83,30 +89,34 @@
             <div id="weatherDesc" class="weather-desc">Loading current conditions...</div>
           </div>
         </div>
-        <div class="mini-grid weather-metrics">
+        <div class="tile-grid weather-metrics">
           <div><small>Humidity</small><b id="humidity">--</b></div>
           <div><small>Wind</small><b id="wind">--</b></div>
           <div><small>Pressure</small><b id="barometer">--</b></div>
           <div><small>Feels Like</small><b id="feelsLike">--</b></div>
         </div>
-        <div id="weatherForecast" class="weather-forecast-row">
+        <div id="weatherForecast" class="tile-grid weather-forecast-row">
           <div><small>Today</small><b>--</b></div>
           <div><small>Tomorrow</small><b>--</b></div>
           <div><small>Next Day</small><b>--</b></div>
         </div>
         <div class="weather-source-line"><span id="weatherUpdated">Loading...</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Source: Open-Meteo</a></div>
       </div>
-
-      <article class="widget dashboard-card radar575"><span class="eyebrow">LOCAL RADAR</span><h2>Cleveland / Northeast Ohio</h2><div class="radar575-frame">
-          <a id="radar575-link" href="https://radar.weather.gov/station/KCLE/standard" target="_blank" rel="noopener noreferrer">
+      <article class="widget radar575"><span class="eyebrow">LOCAL RADAR</span>
+      <h2>Cleveland / Northeast Ohio</h2>
+      <div class="radar575-frame">
+      <a id="radar575-link" href="https://radar.weather.gov/station/KCLE/standard" target="_blank" rel="noopener noreferrer">
             <img id="radar575-image" alt="NWS Cleveland weather radar" width="600" height="550" hidden>
           </a>
           <div id="radar575-placeholder" class="radar575-placeholder">Loading Cleveland radar…<noscript> Enable JavaScript, or use the radar link below.</noscript></div>
         </div>
         <div class="radar575-actions"><span id="radar575-status" class="weather-source-line" role="status">Connecting to NOAA…</span><button type="button" id="radar575-refresh" class="radar575-refresh">Refresh radar</button></div>
         <p><a href="https://radar.weather.gov/station/KCLE/standard" target="_blank" rel="noopener noreferrer">Open live interactive radar ↗</a><br><a href="https://www.weather.gov/cle/" target="_blank" rel="noopener noreferrer">NWS Cleveland forecasts and warnings →</a></p><div id="localAlerts" aria-live="polite">Checking NWS alerts…</div></article>
-<article class="widget dashboard-card band575"><span class="eyebrow">RADIO PROPAGATION</span><h2>Solar &amp; Band Conditions</h2><div class="solar575"><div><small>Solar flux (F10.7)</small><b id="homeFlux">—</b></div><div><small>Planetary Kp</small><b id="homeKp">—</b></div></div><p id="solarUpdate" class="weather-source-line" aria-live="polite">Loading NOAA data…</p><a href="https://www.hamqsl.com/solar.html" target="_blank" rel="noopener"><img class="ham575" src="https://www.hamqsl.com/solar101vhf.php" alt="HamQSL solar and band conditions chart"></a><p class="weather-source-line">HF and space weather indicators are not direct GMRS range forecasts.</p><a href="solar.html">Full band conditions →</a></article>
-<article class="widget dashboard-card tropo575"><span class="eyebrow">GMRS • 70 CM • 2 M</span><h2>VHF / UHF Propagation</h2><p>Tropospheric ducting and temperature inversions can extend radio range across Northern Ohio and Lake Erie.</p><a class="btn btn-blue" href="https://www.dxinfocentre.com/tropo.html" target="_blank" rel="noopener">Tropospheric forecast ↗</a><p>Check regional reports before assuming enhanced coverage.</p><a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener"><img src="https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg" alt="NOAA northern hemisphere aurora forecast" loading="lazy"></a></article>
+      <article class="widget band575"><span class="eyebrow">RADIO PROPAGATION</span>
+      <h2>Solar &amp; Band Conditions</h2>
+      <div class="solar575"><div><small>Solar flux (F10.7)</small><b id="homeFlux">—</b></div><div><small>Planetary Kp</small><b id="homeKp">—</b></div></div><p id="solarUpdate" class="weather-source-line" aria-live="polite">Loading NOAA data…</p><a href="https://www.hamqsl.com/solar.html" target="_blank" rel="noopener"><img class="ham575" src="https://www.hamqsl.com/solar101vhf.php" alt="HamQSL solar and band conditions chart" loading="lazy"></a><p class="weather-source-line">HF and space weather indicators are not direct GMRS range forecasts.</p><a href="solar.html">Full band conditions →</a></article>
+      <article class="widget tropo575"><span class="eyebrow">GMRS • 70 CM • 2 M</span>
+      <h2>VHF / UHF Propagation</h2><p>Tropospheric ducting and temperature inversions can extend radio range across Northern Ohio and Lake Erie.</p><a class="btn btn-blue" href="https://www.dxinfocentre.com/tropo.html" target="_blank" rel="noopener">Tropospheric forecast ↗</a><p>Check regional reports before assuming enhanced coverage.</p><a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener"><img src="https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg" alt="NOAA northern hemisphere aurora forecast" loading="lazy"></a></article>
 </section>
 <section class="container feature-grid">
   <a class="feature" href="about.html"><div class="feature-icon">🏢</div><div><h3>About PARMA 575</h3><p>Mission, members, and community involvement.</p>Learn More →</div></a>
@@ -119,15 +129,13 @@
 
 <section class="section">
   <div class="container home-bottom-grid">
-    <div class="card home-bottom-card"><h3>Latest News</h3>
+    <div class="card"><h3>Latest News</h3>
       <div class="news-item"><div class="badge-icon">📢</div><div><b>No repeater maintenance scheduled</b><br><small>The repeater is operating normally.</small></div></div>
     </div>
 
-    <div class="card home-bottom-card"><h3>Upcoming Events</h3>
-      <div id="home-event-list"></div>
+    <div class="card"><h3>Upcoming Events</h3>
+      <div data-events="compact"></div>
     </div>
-
-    
   </div>
 </section>
 </main>
@@ -136,14 +144,5 @@
   <p>Serving Parma and Northern Ohio GMRS operators &middot; Repeater callsign WRZV602</p>
   <p class="footer-links"><a href="index.html">Home</a> &middot; <a href="repeater.html">Repeater</a> &middot; <a href="solar.html">Solar</a> &middot; <a href="events.html">Events</a> &middot; <a href="contact.html">Contact</a></p>
 </div></footer>
-<script src="assets/js/events-data.js"></script>
-<script src="assets/js/events-render.js"></script>
-<script>renderParma575Events("home-event-list", "compact");</script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/solar575.js?v=201"></script>
-<script src="assets/js/dashboard575.js?v=201"></script>
-<script src="assets/js/discord575.js?v=1"></script>
-<script src="assets/js/radar575.js?v=1"></script>
-
 </body>
 </html>

@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#07111f">
 <link rel="canonical" href="https://parma575.com/events.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Parma 575 GMRS Radio Group">
-<meta property="og:title" content="Events | Parma 575 GMRS Radio Group"><meta property="og:description" content="Parma 575 GMRS Radio Group">
+<meta property="og:title" content="Events | Parma 575 GMRS Radio Group"><meta property="og:description" content="Upcoming nets, meetings and community activities from the Parma 575 GMRS Radio Group.">
 <meta property="og:url" content="https://parma575.com/events.html"><meta property="og:image" content="https://parma575.com/assets/images/og-image.jpg">
-
-<meta name="description" content="Parma 575 GMRS Radio Group">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+<meta name="description" content="Upcoming nets, meetings and community activities from the Parma 575 GMRS Radio Group.">
+<link rel="preload" href="assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/events-data.js" defer></script>
+<script src="assets/js/events-render.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
 <section class="page-hero"><h1>Events</h1><p>Club nets, meetings, and community activities.</p></section>
 <section class="section">
   <div class="container">
-    <div id="events-list" class="events-list"></div>
+    <div data-events="detail" class="events-list"></div>
     <div class="card" style="margin-top:1.5rem">
       <h2>Past Events</h2>
       <p>Previous club activities are preserved in the event archive.</p>
@@ -49,10 +49,5 @@
   <p>Serving Parma and Northern Ohio GMRS operators &middot; Repeater callsign WRZV602</p>
   <p class="footer-links"><a href="index.html">Home</a> &middot; <a href="repeater.html">Repeater</a> &middot; <a href="solar.html">Solar</a> &middot; <a href="events.html">Events</a> &middot; <a href="contact.html">Contact</a></p>
 </div></footer>
-<script src="assets/js/events-data.js"></script>
-<script src="assets/js/events-render.js"></script>
-<script>renderParma575Events("events-list", "detail");</script>
-<script src="assets/js/main.js"></script>
-
 </body>
 </html>

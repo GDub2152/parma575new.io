@@ -1,120 +1,74 @@
-document.addEventListener("DOMContentLoaded", () => {
-  setupMenu();
-  setupClock();
-  setupWeather();
-});
+// Loaded on every page: mobile menu, clock, and helpers shared by the live widgets.
+"use strict";
 
-function setupMenu() {
-  const menuBtn = document.querySelector(".menu-btn");
-  const nav = document.querySelector(".nav-links");
-  if (!menuBtn || !nav) return;
-  menuBtn.addEventListener("click", () => {
-    nav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", nav.classList.contains("open") ? "true" : "false");
-  });
-}
-
-function setupClock() {
-  const localTimeEl = document.getElementById("localTime");
-  const utcTimeEl = document.getElementById("utcTime");
-  if (!localTimeEl || !utcTimeEl) return;
-
-  const updateClock = () => {
-    const now = new Date();
-    localTimeEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "America/New_York", hour12: false });
-    utcTimeEl.textContent = now.toUTCString().split(" ")[4] + " UTC";
-  };
-  updateClock();
-  setInterval(updateClock, 1000);
-}
-
-function setupWeather() {
-  if (!document.getElementById("weatherTemp")) return;
-
-  const setText = (id, value) => {
+const Parma575 = {
+  setText(id, value) {
     const el = document.getElementById(id);
     if (el) el.textContent = value;
-  };
+  },
 
-  const weatherCodes = {
-    0: ["Clear Sky", "☀️"], 1: ["Mainly Clear", "🌤️"], 2: ["Partly Cloudy", "⛅"], 3: ["Overcast", "☁️"],
-    45: ["Fog", "🌫️"], 48: ["Rime Fog", "🌫️"], 51: ["Light Drizzle", "🌧️"], 53: ["Drizzle", "🌧️"],
-    55: ["Heavy Drizzle", "🌧️"], 61: ["Light Rain", "🌦️"], 63: ["Rain", "🌧️"], 65: ["Heavy Rain", "⛈️"],
-    71: ["Light Snow", "🌨️"], 73: ["Snow", "❄️"], 75: ["Heavy Snow", "❄️"], 80: ["Rain Showers", "🌦️"],
-    81: ["Rain Showers", "🌧️"], 82: ["Heavy Showers", "⛈️"], 85: ["Snow Showers", "🌨️"], 86: ["Heavy Snow Showers", "❄️"],
-    95: ["Thunderstorm", "⛈️"], 96: ["Thunderstorm with Hail", "⛈️"], 99: ["Thunderstorm with Hail", "⛈️"]
-  };
-
-  async function fetchJson(url) {
+  async getJson(url, options = {}) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
+    const timer = setTimeout(() => controller.abort(), 12000);
     try {
-      const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
+      const response = await fetch(url, { cache: "no-store", ...options, signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return await response.json();
     } finally {
-      clearTimeout(timeout);
+      clearTimeout(timer);
     }
+  },
+
+  // Runs now, then on a timer. Pauses while the tab is hidden and catches up on return.
+  every(minutes, task) {
+    const period = minutes * 60000;
+    let last = 0;
+    const run = () => { last = Date.now(); task(); };
+    const runIfDue = () => { if (!document.hidden && Date.now() - last >= period - 1000) run(); };
+    run();
+    setInterval(runIfDue, period);
+    document.addEventListener("visibilitychange", runIfDue);
+  },
+
+  // Waits until an element is close to the screen before doing the work.
+  whenNear(element, task) {
+    if (!("IntersectionObserver" in window)) return task();
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      task();
+    }, { rootMargin: "400px" });
+    observer.observe(element);
   }
+};
 
-  function unavailable() {
-    setText("weatherTemp", "--°F");
-    setText("weatherDesc", "Weather temporarily unavailable");
-    setText("humidity", "--");
-    setText("wind", "--");
-    setText("barometer", "--");
-    setText("feelsLike", "--");
-    setText("weatherIcon", "⚠️");
-    setText("weatherStatus", "Offline");
-    document.getElementById("weatherForecast")?.replaceChildren();
-    setText("weatherUpdated", "Unable to update");
-  }
+(() => {
+  const button = document.querySelector(".menu-btn");
+  const nav = document.querySelector(".nav-links");
+  if (!button || !nav) return;
+  const setOpen = (open) => {
+    nav.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  button.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) { setOpen(false); button.focus(); }
+  });
+})();
 
-  function renderForecast(daily) {
-    const target = document.getElementById("weatherForecast");
-    if (!target || !daily || !daily.time) return;
-    const dayNames = ["Today", "Tomorrow"];
-    target.innerHTML = daily.time.slice(0, 7).map((date, index) => {
-      const hi = Math.round(daily.temperature_2m_max[index]);
-      const lo = Math.round(daily.temperature_2m_min[index]);
-      const code = daily.weather_code ? daily.weather_code[index] : null;
-      const icon = (weatherCodes[Number(code)] || ["", "🌤️"])[1];
-      return `<div><small>${dayNames[index] || new Date(date + "T12:00:00").toLocaleDateString("en-US", {weekday:"short"})}</small><b>${icon} ${hi}°/${lo}°</b></div>`;
-    }).join("");
-  }
-
-  async function updateWeather() {
-    setText("weatherStatus", "Updating");
-    const openMeteoUrl = "https://api.open-meteo.com/v1/forecast?latitude=41.4048&longitude=-81.7229&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,pressure_msl&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York";
-
-    try {
-      const data = await fetchJson(openMeteoUrl);
-      const current = data.current || {};
-      if (!Number.isFinite(current.temperature_2m)) throw new Error("Missing weather data");
-      const temp = Number(current.temperature_2m);
-      const feels = Number(current.apparent_temperature);
-      const humidity = Number(current.relative_humidity_2m);
-      const wind = Number(current.wind_speed_10m);
-      let pressure = Number(current.pressure_msl);
-      if (Number.isFinite(pressure)) pressure = pressure / 33.8638866667;
-
-      const condition = weatherCodes[Number(current.weather_code)] || ["Current Conditions", "🌤️"];
-      setText("weatherTemp", Number.isFinite(temp) ? `${Math.round(temp)}°F` : "--°F");
-      setText("weatherDesc", condition[0]);
-      setText("weatherIcon", condition[1]);
-      setText("humidity", Number.isFinite(humidity) ? `${Math.round(humidity)}%` : "--");
-      setText("wind", Number.isFinite(wind) ? `${Math.round(wind)} mph${Number.isFinite(current.wind_gusts_10m) ? ` / G${Math.round(current.wind_gusts_10m)}` : ""}` : "--");
-      setText("barometer", Number.isFinite(pressure) ? `${pressure.toFixed(2)} inHg` : "--");
-      setText("feelsLike", Number.isFinite(feels) ? `${Math.round(feels)}°F` : "--");
-      renderForecast(data.daily);
-      setText("weatherStatus", "Live");
-      setText("weatherUpdated", `Updated ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`);
-    } catch (error) {
-      console.error("Weather update failed:", error);
-      unavailable();
-    }
-  }
-
-  updateWeather();
-  setInterval(updateWeather, 15 * 60 * 1000);
-}
+(() => {
+  if (!document.getElementById("localTime")) return;
+  const format = (timeZone) => new Intl.DateTimeFormat("en-US", {
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZone
+  });
+  const local = format("America/New_York");
+  const utc = format("UTC");
+  const tick = () => {
+    const now = new Date();
+    Parma575.setText("localTime", local.format(now));
+    Parma575.setText("utcTime", `${utc.format(now)} UTC`);
+  };
+  tick();
+  setInterval(tick, 1000);
+})();
