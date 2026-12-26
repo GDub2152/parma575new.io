@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=discord1">
 </head>
 <body class="home575">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +58,18 @@
           <div class="time-box"><h4>Local Time</h4><div id="localTime" class="clock">--:--:--</div></div>
           <div class="time-box"><h4>UTC / Zulu</h4><div id="utcTime" class="clock">--:--:-- UTC</div></div>
         </div>
-      </div></div></section>
+      </div>
+      <section class="widget dashboard-card discord575" aria-labelledby="discord575-title">
+        <div class="discord575-header">
+          <h3 id="discord575-title">Discord Server</h3>
+          <span id="discord575-count" class="discord575-count" aria-live="polite"><span class="discord575-dot"></span><span id="discord575-count-text">Checking online…</span></span>
+        </div>
+        <p id="discord575-status" class="discord575-status" aria-live="polite">Loading Parma 575 members…</p>
+        <ul id="discord575-members" class="discord575-members" aria-label="Online Discord members" hidden></ul>
+        <a class="btn btn-blue discord575-join" href="https://discord.gg/bF5Tqr7bXG" target="_blank" rel="noopener noreferrer">Join Our Discord ↗</a>
+        <noscript><p>Open Discord to see who's online.</p></noscript>
+      </section>
+    </div></section>
 <section class="container dashboard575" aria-label="Weather and propagation">
 <div class="widget weather-dashboard-card dashboard-card weather-card-top">
         <div class="weather-header-row">
@@ -124,6 +135,7 @@
 <script src="assets/js/main.js"></script>
 <script src="assets/js/solar575.js?v=201"></script>
 <script src="assets/js/dashboard575.js?v=201"></script>
+<script src="assets/js/discord575.js?v=1"></script>
 
 </body>
 </html>
